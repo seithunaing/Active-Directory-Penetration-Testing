@@ -96,6 +96,10 @@ export KRB5CCNAME=/tmp/krb5cc_ticket.ccache
 nxc smb DC01.corp.local --generate-krb5-file corp.local
 # We will get corp.krb file 
 sudo cp corp.krb /etc/krb5.conf
+
+# Generate hostfile
+nxc smb TARGET_IP -u '' -p '' --generate-hosts-file hosts.txt
+# copy and paste it in /etc/hosts
 ```
 
 ## 1.4 Main ports focused on 

