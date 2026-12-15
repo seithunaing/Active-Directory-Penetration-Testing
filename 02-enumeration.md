@@ -218,8 +218,7 @@ nxc smb $DC_IP -u $USER -p $PASS -M spider_plus \
     -o INCLUDE_EXTENSIONS=txt,conf,config,ini,xml,ps1,bat,sh
 ```
 
-## 2.4 BloodHound / SharpHound / RustHound-CE Collection
-
+## 2.4 BloodHound / SharpHound / RustHound-CE Collection / SOAPHound 
 ```powershell
 # Run SharpHound collector (Windows)
 # Use Loader 
@@ -260,6 +259,19 @@ C:\Tools\Loader.exe -Path C:\Tools\SharpHound.exe -args --collectionmethods Grou
 SOAPHound.exe --buildcache -c C:\Tools\cache.txt 
 # Collect Bloodhound compatible data
 SOAPHound.exe -c C:\Tools\cache.txt --bhdump -o C:\Tools\bloodhound-output --nolaps
+
+# SOAPHound.py
+- [SOAPHound](https://github.com/j4s0nmo0n/Soaphound.py)
+pipx install soaphound-py
+
+# Perform ADWS collection with session enumeration
+soaphound -d corp.local -u alice -p Password123! -dc dc01 --output-dir output
+c
+# Perform Stealth collection (ADWS only, no SMB — skips SYSVOL, local admins, cpassword, computer sessions)
+soaphound -d corp.local -u alice -p Password123! -dc dc01 --output-dir output -c Stealth
+
+# Perform ADCS information collection
+soaphound -d corp.local -u alice -p Password123! -dc dc01 --cert-find --cert-find-force-epa auto
 ```
 
 ### Key BloodHound Cypher Queries

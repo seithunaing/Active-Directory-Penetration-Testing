@@ -66,6 +66,11 @@ Set-DomainUserPassword -Identity Administrator \
     -AccountPassword (ConvertTo-SecureString 'NewPass123!' -AsPlainText -Force) -Verbose
 ```
 
+```powershell
+# Try this 
+Set-ADAccountPassword -Identity "Administrator" -NewPassword (ConvertTo-SecureString "NewPass123!" -AsPlainText -Force) -Reset
+```
+
 ## 8.3 Exchange / Org Admin Abuse
 
 ```powershell
